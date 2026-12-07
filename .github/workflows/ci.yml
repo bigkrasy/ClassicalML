@@ -2,9 +2,9 @@ name: ClassicalML CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "master" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "master" ]
 
 jobs:
   test-gridforecast:
@@ -13,8 +13,10 @@ jobs:
       run:
         working-directory: GridForecast
     steps:
-      - name: Изтегляне на хранилището
+      - name: Изтегляне на хранилището и подмодулите
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Настройка на Python
         uses: actions/setup-python@v5
@@ -35,8 +37,10 @@ jobs:
       run:
         working-directory: PowerGuard
     steps:
-      - name: Изтегляне на хранилището
+      - name: Изтегляне на хранилището и подмодулите
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Настройка на Python
         uses: actions/setup-python@v5
