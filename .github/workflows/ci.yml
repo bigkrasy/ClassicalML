@@ -1,0 +1,52 @@
+name: ClassicalML CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test-gridforecast:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: GridForecast
+    steps:
+      - name: Изтегляне на хранилището
+        uses: actions/checkout@v4
+
+      - name: Настройка на Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: GridForecast/requirements.txt
+
+      - name: Инсталиране на зависимостите за GridForecast
+        run: pip install -r requirements.txt
+
+      - name: Стартиране на тестовете за GridForecast
+        run: pytest
+
+  test-powerguard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: PowerGuard
+    steps:
+      - name: Изтегляне на хранилището
+        uses: actions/checkout@v4
+
+      - name: Настройка на Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: PowerGuard/requirements.txt
+
+      - name: Инсталиране на зависимостите за PowerGuard
+        run: pip install -r requirements.txt
+
+      - name: Стартиране на тестовете за PowerGuard
+        run: pytest
