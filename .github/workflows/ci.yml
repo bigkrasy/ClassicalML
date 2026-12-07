@@ -28,6 +28,11 @@ jobs:
       - name: Инсталиране на зависимостите за GridForecast
         run: pip install -r requirements.txt
 
+      - name: Генериране на синтетични данни за GridForecast
+        env:
+          PYTHONPATH: src:.
+        run: python -m gridforecast.data.generator
+
       - name: Стартиране на тестовете за GridForecast
         env:
           PYTHONPATH: src:.
