@@ -29,6 +29,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Стартиране на тестовете за GridForecast
+        env:
+          PYTHONPATH: src:.
         run: pytest
 
   test-powerguard:
@@ -53,4 +55,6 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Стартиране на тестовете за PowerGuard
+        env:
+          PYTHONPATH: src:.
         run: pytest
