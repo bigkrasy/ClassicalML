@@ -59,6 +59,11 @@ jobs:
       - name: Инсталиране на зависимостите за PowerGuard
         run: pip install -r requirements.txt
 
+      - name: Генериране на синтетични данни за PowerGuard
+        env:
+          PYTHONPATH: src:.
+        run: python -m powerguard.data.generator
+
       - name: Обучение на моделите за PowerGuard
         env:
           PYTHONPATH: src:.
