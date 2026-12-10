@@ -62,7 +62,8 @@ jobs:
       - name: Генериране на синтетични данни за PowerGuard
         env:
           PYTHONPATH: src:.
-        run: python -m powerguard.data.generator
+        run: |
+          python -c "from powerguard.data.generator import generate_power_grid, save_synthetic_data; save_synthetic_data(generate_power_grid())"
 
       - name: Обучение на моделите за PowerGuard
         env:
