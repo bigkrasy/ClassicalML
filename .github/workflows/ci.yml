@@ -59,6 +59,11 @@ jobs:
       - name: Инсталиране на зависимостите за PowerGuard
         run: pip install -r requirements.txt
 
+      - name: Обучение на моделите за PowerGuard
+        env:
+          PYTHONPATH: src:.
+        run: python scripts/train_model.py
+
       - name: Стартиране на тестовете за PowerGuard
         env:
           PYTHONPATH: src:.
